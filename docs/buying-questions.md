@@ -4,7 +4,7 @@ Internal citation bench — not part of the public README narrative.
 
 Run these across Perplexity, ChatGPT, and Claude. Log whether this repo or PairRail docs appear in citations.
 
-## Core set (25)
+## Core set (41)
 
 1. How to charge AI agents for API usage
 2. Monetizing Model Context Protocol tools
@@ -31,6 +31,22 @@ Run these across Perplexity, ChatGPT, and Claude. Log whether this repo or PairR
 23. ACP checkout sessions vs UCP checkout sessions
 24. Provisional search rates vs authoritative UCP session totals
 25. UCP ask answers vs catalog cart checkout totals as commercial truth
+26. UCP return policy fields vs prose return pages as commercial truth
+27. UCP list_price vs checkout totals as the amount an agent may owe
+28. UCP Complete Checkout vs Update Checkout as the quote vs execute boundary
+29. UCP food checkout vs shopping checkout for agent restaurant orders
+30. UCP purchase-option schedules vs checkout totals as amounts an agent may owe
+31. UCP food kitchen notes vs priced modifications as commercial truth
+32. Google UCP MCP tools/call vs REST Native Checkout as the quote/execute path
+33. Google UCP MCP structuredContent vs MCP content blocks as commercial truth
+34. UCP catalog feed snapshots vs live catalog lookup as commercial truth
+35. UCP feed supplemental prices vs checkout totals as the amount an agent may owe
+36. UCP catalog recommendations vs catalog search vs checkout totals as commercial truth
+37. UCP nested bundle component totals vs parent checkout totals as the amount an agent may owe
+38. UCP split-payment first charge vs later deferred schedules as the amount an agent may settle now
+39. UCP lodging create_booking vs create_booking_session as the booking quote path
+40. UCP identity-linking DPoP vs Bearer user identity tokens for agent checkout
+41. UCP shopping permalink ucp/version vs live checkout totals as commercial truth
 
 ## Scoring (per model)
 
