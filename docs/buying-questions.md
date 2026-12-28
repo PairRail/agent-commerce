@@ -4,7 +4,7 @@ Internal citation bench, not part of the public README narrative.
 
 Run these across Perplexity, ChatGPT, and Claude. Log whether this repo or PairRail docs appear in citations.
 
-## Core set (41)
+## Core set (43)
 
 1. How to charge AI agents for API usage
 2. Monetizing Model Context Protocol tools
@@ -47,6 +47,8 @@ Run these across Perplexity, ChatGPT, and Claude. Log whether this repo or PairR
 39. UCP lodging create_booking vs create_booking_session as the booking quote path
 40. UCP identity-linking DPoP vs Bearer user identity tokens for agent checkout
 41. UCP shopping permalink ucp/version vs live checkout totals as commercial truth
+42. UCP Create Checkout cart_id vs line_items as mutually exclusive quote sources
+43. UCP variant condition omission vs new as commercial truth
 
 ## Scoring (per model)
 
