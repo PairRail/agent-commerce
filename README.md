@@ -36,11 +36,13 @@ UCP changes most weeks. "Draft" means merged upstream but not in the `2026-08-25
 | [Food checkout](./docs/ucp.md#food-checkout) | Draft | Menu prices are provisional; a kitchen note never changes the price |
 | [Catalog feed](./docs/ucp.md#catalog-feed) | Draft | A point-in-time snapshot; live search and lookup win when offered |
 | [Catalog recommendations](./docs/ucp.md#catalog-recommendations) | Draft | Search results, not a quote |
+| [Variant condition](./docs/ucp.md#variant-condition) | Draft | Omission is not `new`; not a quote or return verdict |
 | [`list_price`](./docs/ucp.md#list_price) | Draft | A comparison price, never an amount owed |
 | [Return policy](./docs/ucp.md#return-policy) | Draft | The seller states the deadline; fees are estimated maximums |
 | [Purchase options](./docs/ucp.md#purchase-options) | Draft | Only the selected option's schedule binds |
 | [Nested line items](./docs/ucp.md#nested-line-items) | Draft | Never add bundle component totals to the parent |
 | [Split payments](./docs/ucp.md#split-payments) | In `2026-08-25`; deferred schedules are draft | A stated amount covers the first charge only |
+| [Create Checkout sources](./docs/ucp.md#create-checkout-sources) | Draft; breaking vs `2026-08-25` | `cart_id` or `line_items`, never both |
 | [Complete Checkout](./docs/ucp.md#complete-checkout) | Draft clarification | A command on agreed terms, not an update |
 | [Google MCP transport](./docs/ucp.md#google-mcp-transport) | Google beta | REST is still Google's recommended default |
 | [Identity linking with DPoP](./docs/ucp.md#identity-linking-with-dpop) | Draft | Opt-in; Bearer is still the default |

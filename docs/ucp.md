@@ -8,7 +8,7 @@ Detail behind the [UCP table in the README](../README.md#ucp-at-a-glance): what 
 
 **Capabilities:** [Ask](#ask) · [Lodging booking](#lodging-booking) · [Food checkout](#food-checkout) · [Catalog feed](#catalog-feed) · [Catalog recommendations](#catalog-recommendations)
 
-**Prices and terms:** [`list_price`](#list_price) · [Return policy](#return-policy) · [Purchase options](#purchase-options) · [Nested line items](#nested-line-items) · [Split payments](#split-payments) · [Complete Checkout](#complete-checkout)
+**Prices and terms:** [Variant condition](#variant-condition) · [`list_price`](#list_price) · [Return policy](#return-policy) · [Purchase options](#purchase-options) · [Nested line items](#nested-line-items) · [Split payments](#split-payments) · [Create Checkout sources](#create-checkout-sources) · [Complete Checkout](#complete-checkout)
 
 **Access and transport:** [Google MCP transport](#google-mcp-transport) · [Identity linking with DPoP](#identity-linking-with-dpop) · [Permalink version pin](#permalink-version-pin) · [WebMCP](#webmcp)
 
@@ -47,10 +47,11 @@ Sources: [draft spec](https://ucp.dev/draft/specification/lodging/booking/) · [
 - A session is bound to one `food_establishment`.
 - Menus, discovery prices, and prep times are *provisional*. Each create or update re-validates against live kitchen state and returns authoritative `line_items[].totals` and `totals[]`.
 - A line is a `dish` plus priced `modifications[]` and an unpriced kitchen `note`. Notes MUST NOT alter price or structured modifications.
+- Create Checkout names exactly one source: `cart_id` alone, or `food_establishment` plus `line_items`. Mixed or partial sources are rejected without a session. `fulfillment`, `tip`, and `payment` MAY still accompany `cart_id`.
 - Complete still requires a trusted UI unless the AP2 Mandates extension is negotiated. It injects the kitchen order and returns `order.label` and `order.tracking_url`.
 - The seller remains merchant of record.
 
-Sources: [draft spec](https://ucp.dev/draft/specification/food/checkout/) · [PR #897](https://github.com/Universal-Commerce-Protocol/ucp/pull/897) · [announcement](https://github.com/Universal-Commerce-Protocol/ucp/discussions/1077) · [write-up](https://ucpchecker.com/blog/ucp-food-checkout-step-by-step) (2026-11-11), test restaurant at `https://food.ucpsandbox.com`
+Sources: [draft spec](https://ucp.dev/draft/specification/food/checkout/) · [PR #897](https://github.com/Universal-Commerce-Protocol/ucp/pull/897) · [source exclusivity PR #1052](https://github.com/Universal-Commerce-Protocol/ucp/pull/1052) · [announcement](https://github.com/Universal-Commerce-Protocol/ucp/discussions/1077) · [write-up](https://ucpchecker.com/blog/ucp-food-checkout-step-by-step) (2026-11-11), test restaurant at `https://food.ucpsandbox.com`
 
 ## Catalog feed
 
@@ -79,6 +80,18 @@ Sources: [common spec](https://ucp.dev/draft/specification/common/feed/) · [cat
 Sources: [draft spec](https://ucp.dev/draft/specification/shopping/extensions/recommendations/) · [PR #1097](https://github.com/Universal-Commerce-Protocol/ucp/pull/1097)
 
 ---
+
+## Variant condition
+
+**Status:** draft, 2026-12-22. Not in `2026-08-25`.
+
+- Optional `condition` on a Variant: a non-empty array of distinct labels from an open vocabulary. Well-known: `new` (unused), `used` (previously used), `refurbished` (restored to working order), `secondhand` (offered as resale; does not by itself assert prior use).
+- Labels combine. `["used", "refurbished"]` is used and restored. `["new", "secondhand"]` is unused resale.
+- Omission means *not stated*, not `new`. Do not send an empty array. Platforms MUST NOT reject an unrecognized label or treat it as `new`.
+- `filters.condition` is any-of. A variant with no `condition` does not match. A match does not imply other labels are absent.
+- It describes the item as sold. It is not a quote, not a discount, and not return eligibility.
+
+Sources: [draft catalog](https://ucp.dev/draft/specification/shopping/catalog/#variant) · [PR #1070](https://github.com/Universal-Commerce-Protocol/ucp/pull/1070) · [write-up](https://www.agentic-commerce.sh/en/news/ucp-product-condition-new-used-refurbished/) (2026-12-24)
 
 ## `list_price`
 
@@ -136,6 +149,18 @@ Sources: [draft checkout](https://ucp.dev/draft/specification/shopping/checkout/
 - Per-checkout `allowed_combinations` in the response MAY only narrow the profile.
 
 Sources: [draft spec](https://ucp.dev/draft/specification/payment/extensions/split-payments/) · [PR #987](https://github.com/Universal-Commerce-Protocol/ucp/pull/987) · [write-up](https://www.agentready.market/research/ucp-split-payments-deposit-balance-later-agents) (2026-12-10)
+
+## Create Checkout sources
+
+**Status:** draft, 2026-12-22. Breaking vs `2026-08-25`. The [dated cart page](https://ucp.dev/latest/specification/shopping/cart/) still shows `cart_id` plus `"line_items": []`, with cart contents winning on overlap.
+
+- Create Checkout names exactly one item source: inline `line_items`, or a Cart `cart_id`.
+- With `cart_id`, the Platform MUST NOT send checkout-state (`line_items`, `buyer`, `context`, `payment`, or extension checkout state). Request-scoped `signals` and `attribution` MAY accompany it.
+- The Business MUST reject a mixed or empty-source create without opening a session. Changes after conversion go through Update Checkout.
+- `cart_id` requires negotiated Cart in shopping. Food allows out-of-band `cart_id` without that negotiation, and MAY send `fulfillment`, `tip`, and `payment` with it.
+- Schema checks only `cart_id` XOR `line_items`. It does not prove Cart was negotiated or that the cart exists.
+
+Sources: [draft checkout](https://ucp.dev/draft/specification/shopping/checkout/#create-checkout) · [draft cart](https://ucp.dev/draft/specification/shopping/cart/#cart-to-checkout-conversion) · [PR #1052](https://github.com/Universal-Commerce-Protocol/ucp/pull/1052) · [write-up](https://www.agentready.market/research/ucp-cart-to-checkout-conversion-cart-id) (2026-12-25)
 
 ## Complete Checkout
 
